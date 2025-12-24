@@ -1,0 +1,19 @@
+[tool.poetry]
+name = "webchat"
+version = "0.1.0"
+description = ""
+authors = ["syrkandonut <jacob.888@mail.ru>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.12"
+motor = "^3.7.1"
+fastapi = "^0.127.0"
+uvicorn = {extras = ["all"], version = "^0.40.0"}
+ipython = "^9.8.0"
+pytest = "^9.0.2"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
