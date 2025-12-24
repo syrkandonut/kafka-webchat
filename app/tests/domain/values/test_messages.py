@@ -1,0 +1,57 @@
+from datetime import datetime
+import pytest
+
+from domain.exceptions.messages import TitleTooLongException
+from domain.values.messages import Text, Title
+from domain.entities.messages import Chat, Message
+
+
+def test_create_message_success_short_text():
+    text = Text('text')
+    message = Message(text=text)
+
+    assert message.text == text
+    assert message.created_at.date() == datetime.today().date()
+
+
+def test_create_message_success_long_text():
+    text = Text('t' * 299)
+    message = Message(text=text)
+
+    assert message.text == text
+    assert message.created_at.date() == datetime.today().date()
+
+def test_create_chat_success():
+    title = Title('title')
+    chat = Chat(title=title)
+
+    assert chat.title == title
+    assert not chat.messages
+    assert chat.created_at.date() == datetime.today().date()
+
+
+
+def test_create_chat_success():
+    title = Title('title')
+    chat = Chat(title=title)
+
+    assert chat.title == title
+    assert not chat.messages
+    assert chat.created_at.date() == datetime.today().date()
+
+
+def test_title_too_long():
+    with pytest.raises(TitleTooLongException):
+        Title('t' * 299)
+
+
+def test_add_messages_to_chat():
+    text = Text('text')
+    message = Message(text=text)
+
+    title = Title('title')
+    chat = Chat(title=title)
+
+    chat.add_message(message=message)
+
+    assert message in chat.messages
